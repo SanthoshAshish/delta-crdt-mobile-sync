@@ -1,0 +1,43 @@
+stable_good            full_state     bytes=1481930180 tx= 1132 delay=   1.09 energy=1191204.1 converged=True
+stable_good            basic_delta    bytes=   9517720 tx=  669 delay=   1.09 energy=  10959.2 converged=True
+stable_good            basic_delta_compressed bytes=   9478306 tx=  669 delay=   1.09 energy=  10929.6 converged=True
+stable_good            fixed_period   bytes=   9517720 tx=  229 delay=   6.36 energy=   8759.2 converged=True
+stable_good            bw_deltasync   bytes=   9082649 tx=  272 delay=   7.14 energy=   8628.1 converged=False
+stable_good            bw_deltasync_tmax bytes=   9431526 tx=  299 delay=   4.82 energy=   9048.2 converged=True
+degrading_network      full_state     bytes=1383125412 tx= 1114 delay=   1.14 energy=1112070.3 converged=True
+degrading_network      basic_delta    bytes=  10073456 tx=  691 delay=   1.14 energy=  11513.8 converged=True
+degrading_network      basic_delta_compressed bytes=  10032452 tx=  691 delay=   1.14 energy=  11483.0 converged=True
+degrading_network      fixed_period   bytes=  10073456 tx=  237 delay=   6.37 energy=   9243.8 converged=True
+degrading_network      bw_deltasync   bytes=   7237718 tx=  374 delay=   4.04 energy=   8172.2 converged=False
+degrading_network      bw_deltasync_tmax bytes=   7248376 tx=  387 delay=   3.78 energy=   8247.7 converged=True
+low_battery_pressure   full_state     bytes=1277077313 tx= 1110 delay=   1.02 energy=1027211.9 converged=True
+low_battery_pressure   basic_delta    bytes=   9551744 tx=  688 delay=   1.02 energy=  11081.4 converged=True
+low_battery_pressure   basic_delta_compressed bytes=   9467289 tx=  688 delay=   1.02 energy=  11019.8 converged=True
+low_battery_pressure   fixed_period   bytes=   9551744 tx=  225 delay=   6.39 energy=   8766.4 converged=True
+low_battery_pressure   bw_deltasync   bytes=   6258857 tx=  387 delay=   3.36 energy=   7602.1 converged=False
+low_battery_pressure   bw_deltasync_tmax bytes=   6294585 tx=  405 delay=   3.06 energy=   7734.7 converged=True
+bursty_urgent_updates  full_state     bytes= 620664058 tx=  932 delay=   1.40 energy= 501191.2 converged=True
+bursty_urgent_updates  basic_delta    bytes=   5504633 tx=  571 delay=   1.40 energy=   7258.7 converged=True
+bursty_urgent_updates  basic_delta_compressed bytes=   5504633 tx=  571 delay=   1.40 energy=   7258.7 converged=True
+bursty_urgent_updates  fixed_period   bytes=   5504633 tx=  192 delay=   7.32 energy=   5363.7 converged=True
+bursty_urgent_updates  bw_deltasync   bytes=   4200968 tx=  289 delay=   6.05 energy=   5137.8 converged=False
+bursty_urgent_updates  bw_deltasync_tmax bytes=   4297616 tx=  297 delay=   5.68 energy=   5261.1 converged=True
+intermittent_mobile    full_state     bytes=1144623240 tx=  334 delay=   6.38 energy= 917368.6 converged=True
+intermittent_mobile    basic_delta    bytes=  29615999 tx=  262 delay=   6.38 energy=  25002.8 converged=True
+intermittent_mobile    basic_delta_compressed bytes=  19242996 tx=  262 delay=   6.38 energy=  16996.4 converged=True
+intermittent_mobile    fixed_period   bytes=  29511216 tx=   81 delay=  26.14 energy=  24014.0 converged=False
+intermittent_mobile    bw_deltasync   bytes=  20114075 tx=  219 delay=   7.29 energy=  17504.3 converged=False
+intermittent_mobile    bw_deltasync_tmax bytes=  20164623 tx=  228 delay=   7.11 energy=  17595.7 converged=True
+Wrote results/summary_metrics.csv
+Wrote results/timeseries_degrading_network.csv
+Wrote results/bytes_comparison.png
+Wrote results/energy_comparison.png
+Wrote results/delay_comparison.png
+Wrote results/bytes_comparison_delta_only_log.png
+Wrote results/energy_comparison_delta_only_log.png
+Wrote results/cumulative_bytes_degrading_network.png
+Wrote results/cumulative_bytes_degrading_network_delta_only.png
+Wrote results/battery_low_battery_pressure.png
+Wrote results/bw_deltasync_decision_distribution.png
+
+Done. See the results/ directory for CSVs and PNG figures.
