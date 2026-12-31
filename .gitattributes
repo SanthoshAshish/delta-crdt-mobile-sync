@@ -1,0 +1,2 @@
+# keep bytes exact so that evaluation_v2/freeze.py can verify them
+evaluation_v2/** -text

@@ -1,0 +1,11 @@
+scenario,cost,dominating_periods
+stable_good,byte_cost,3 5 8 12
+stable_good,energy_per_mb,3 5 8 12
+degrading_network,byte_cost,3 5 8 12
+degrading_network,energy_per_mb,3 5 8 12
+low_battery_pressure,byte_cost,3 5 8 12
+low_battery_pressure,energy_per_mb,3 5 8 12
+bursty_urgent_updates,byte_cost,3 5 8
+bursty_urgent_updates,energy_per_mb,3 5 8
+intermittent_mobile,byte_cost,1 2 3
+intermittent_mobile,energy_per_mb,1 2 3

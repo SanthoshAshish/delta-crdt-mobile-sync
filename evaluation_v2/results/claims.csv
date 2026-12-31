@@ -1,0 +1,11 @@
+scenario,cost,P1,P2,P3,M1,claim,final_delivery_shortfall
+stable_good,byte_cost,False,False,False,False,no benefit claim; no adaptivity claim,
+stable_good,energy_per_mb,True,True,False,False,scheduling improves it; no adaptivity claim,
+degrading_network,byte_cost,False,False,False,False,no benefit claim; no adaptivity claim,
+degrading_network,energy_per_mb,True,True,False,False,scheduling improves it; no adaptivity claim,
+low_battery_pressure,byte_cost,False,False,False,False,no benefit claim; no adaptivity claim,
+low_battery_pressure,energy_per_mb,True,True,False,True,scheduling improves it; no adaptivity claim,
+bursty_urgent_updates,byte_cost,False,False,False,False,no benefit claim; no adaptivity claim,
+bursty_urgent_updates,energy_per_mb,True,True,False,True,scheduling improves it; no adaptivity claim,
+intermittent_mobile,byte_cost,False,False,False,False,no benefit claim; no adaptivity claim,
+intermittent_mobile,energy_per_mb,False,False,False,False,no benefit claim; no adaptivity claim,

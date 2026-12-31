@@ -1,0 +1,321 @@
+variant,scenario,cost,P1,P2,P3,M1
+S2 exact,stable_good,byte_cost,False,True,False,False
+S2 exact,stable_good,energy_per_mb,True,True,False,False
+S2 exact,degrading_network,byte_cost,False,True,False,False
+S2 exact,degrading_network,energy_per_mb,True,True,False,True
+S2 exact,low_battery_pressure,byte_cost,False,False,False,False
+S2 exact,low_battery_pressure,energy_per_mb,True,True,False,True
+S2 exact,bursty_urgent_updates,byte_cost,False,True,False,False
+S2 exact,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S2 exact,intermittent_mobile,byte_cost,False,False,False,False
+S2 exact,intermittent_mobile,energy_per_mb,False,False,False,False
+S2 limited,stable_good,byte_cost,False,False,False,False
+S2 limited,stable_good,energy_per_mb,True,True,False,False
+S2 limited,degrading_network,byte_cost,False,False,False,False
+S2 limited,degrading_network,energy_per_mb,True,True,False,False
+S2 limited,low_battery_pressure,byte_cost,True,True,False,False
+S2 limited,low_battery_pressure,energy_per_mb,True,True,False,True
+S2 limited,bursty_urgent_updates,byte_cost,False,False,False,False
+S2 limited,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S2 limited,intermittent_mobile,byte_cost,False,False,False,False
+S2 limited,intermittent_mobile,energy_per_mb,False,False,False,False
+S2 limited-infer,stable_good,byte_cost,False,False,False,False
+S2 limited-infer,stable_good,energy_per_mb,True,True,False,False
+S2 limited-infer,degrading_network,byte_cost,False,False,False,False
+S2 limited-infer,degrading_network,energy_per_mb,True,True,False,False
+S2 limited-infer,low_battery_pressure,byte_cost,False,False,False,False
+S2 limited-infer,low_battery_pressure,energy_per_mb,True,True,False,True
+S2 limited-infer,bursty_urgent_updates,byte_cost,False,False,False,False
+S2 limited-infer,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S2 limited-infer,intermittent_mobile,byte_cost,False,False,False,False
+S2 limited-infer,intermittent_mobile,energy_per_mb,False,False,False,False
+S2 ack without inference,stable_good,byte_cost,False,False,False,False
+S2 ack without inference,stable_good,energy_per_mb,True,True,False,False
+S2 ack without inference,degrading_network,byte_cost,False,False,False,False
+S2 ack without inference,degrading_network,energy_per_mb,True,True,False,False
+S2 ack without inference,low_battery_pressure,byte_cost,True,True,False,False
+S2 ack without inference,low_battery_pressure,energy_per_mb,True,True,False,True
+S2 ack without inference,bursty_urgent_updates,byte_cost,False,False,False,False
+S2 ack without inference,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S2 ack without inference,intermittent_mobile,byte_cost,False,False,False,False
+S2 ack without inference,intermittent_mobile,energy_per_mb,False,False,False,False
+S3 no shutdown,stable_good,byte_cost,False,False,False,False
+S3 no shutdown,stable_good,energy_per_mb,True,True,False,False
+S3 no shutdown,degrading_network,byte_cost,False,False,False,False
+S3 no shutdown,degrading_network,energy_per_mb,True,True,False,True
+S3 no shutdown,low_battery_pressure,byte_cost,False,False,False,False
+S3 no shutdown,low_battery_pressure,energy_per_mb,True,True,False,True
+S3 no shutdown,bursty_urgent_updates,byte_cost,False,True,False,False
+S3 no shutdown,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S3 no shutdown,intermittent_mobile,byte_cost,False,False,False,False
+S3 no shutdown,intermittent_mobile,energy_per_mb,False,False,False,False
+S3 radio drain x2.0,stable_good,byte_cost,False,False,False,False
+S3 radio drain x2.0,stable_good,energy_per_mb,True,True,False,False
+S3 radio drain x2.0,degrading_network,byte_cost,False,False,False,False
+S3 radio drain x2.0,degrading_network,energy_per_mb,True,True,False,False
+S3 radio drain x2.0,low_battery_pressure,byte_cost,False,True,False,False
+S3 radio drain x2.0,low_battery_pressure,energy_per_mb,True,True,False,True
+S3 radio drain x2.0,bursty_urgent_updates,byte_cost,False,False,False,False
+S3 radio drain x2.0,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S3 radio drain x2.0,intermittent_mobile,byte_cost,False,False,False,False
+S3 radio drain x2.0,intermittent_mobile,energy_per_mb,False,False,False,False
+S3 radio drain x0.5,stable_good,byte_cost,False,False,False,False
+S3 radio drain x0.5,stable_good,energy_per_mb,True,True,False,False
+S3 radio drain x0.5,degrading_network,byte_cost,False,False,False,False
+S3 radio drain x0.5,degrading_network,energy_per_mb,True,True,False,True
+S3 radio drain x0.5,low_battery_pressure,byte_cost,False,False,False,False
+S3 radio drain x0.5,low_battery_pressure,energy_per_mb,True,True,False,False
+S3 radio drain x0.5,bursty_urgent_updates,byte_cost,False,True,False,False
+S3 radio drain x0.5,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S3 radio drain x0.5,intermittent_mobile,byte_cost,False,False,False,False
+S3 radio drain x0.5,intermittent_mobile,energy_per_mb,False,False,False,False
+S3 radio drain x0.25,stable_good,byte_cost,False,False,False,False
+S3 radio drain x0.25,stable_good,energy_per_mb,True,True,False,False
+S3 radio drain x0.25,degrading_network,byte_cost,False,False,False,False
+S3 radio drain x0.25,degrading_network,energy_per_mb,True,True,False,True
+S3 radio drain x0.25,low_battery_pressure,byte_cost,False,False,False,False
+S3 radio drain x0.25,low_battery_pressure,energy_per_mb,True,True,False,True
+S3 radio drain x0.25,bursty_urgent_updates,byte_cost,False,True,False,False
+S3 radio drain x0.25,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S3 radio drain x0.25,intermittent_mobile,byte_cost,False,False,False,False
+S3 radio drain x0.25,intermittent_mobile,energy_per_mb,False,False,False,False
+S4 deadline,stable_good,byte_cost,False,False,False,False
+S4 deadline,stable_good,energy_per_mb,True,True,False,False
+S4 deadline,degrading_network,byte_cost,False,False,False,False
+S4 deadline,degrading_network,energy_per_mb,True,True,False,False
+S4 deadline,low_battery_pressure,byte_cost,False,False,False,False
+S4 deadline,low_battery_pressure,energy_per_mb,True,True,False,True
+S4 deadline,bursty_urgent_updates,byte_cost,False,False,False,False
+S4 deadline,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S4 deadline,intermittent_mobile,byte_cost,False,False,False,False
+S4 deadline,intermittent_mobile,energy_per_mb,False,False,False,False
+S5 64KB threshold,stable_good,byte_cost,,True,False,
+S5 64KB threshold,stable_good,energy_per_mb,,True,False,
+S5 64KB threshold,degrading_network,byte_cost,,True,False,
+S5 64KB threshold,degrading_network,energy_per_mb,,True,False,
+S5 64KB threshold,low_battery_pressure,byte_cost,,True,False,
+S5 64KB threshold,low_battery_pressure,energy_per_mb,,True,False,
+S5 64KB threshold,bursty_urgent_updates,byte_cost,,True,False,
+S5 64KB threshold,bursty_urgent_updates,energy_per_mb,,True,False,
+S5 64KB threshold,intermittent_mobile,byte_cost,,False,False,
+S5 64KB threshold,intermittent_mobile,energy_per_mb,,False,False,
+S6 ratio 0.4 cpu 2.0,stable_good,byte_cost,False,False,False,False
+S6 ratio 0.4 cpu 2.0,stable_good,energy_per_mb,True,True,False,False
+S6 ratio 0.4 cpu 2.0,degrading_network,byte_cost,False,False,False,False
+S6 ratio 0.4 cpu 2.0,degrading_network,energy_per_mb,True,True,False,False
+S6 ratio 0.4 cpu 2.0,low_battery_pressure,byte_cost,False,False,False,False
+S6 ratio 0.4 cpu 2.0,low_battery_pressure,energy_per_mb,True,True,False,False
+S6 ratio 0.4 cpu 2.0,bursty_urgent_updates,byte_cost,False,False,False,False
+S6 ratio 0.4 cpu 2.0,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S6 ratio 0.4 cpu 2.0,intermittent_mobile,byte_cost,False,False,False,False
+S6 ratio 0.4 cpu 2.0,intermittent_mobile,energy_per_mb,False,False,False,False
+S6 ratio 0.8 cpu 2.0,stable_good,byte_cost,False,False,False,False
+S6 ratio 0.8 cpu 2.0,stable_good,energy_per_mb,True,True,False,False
+S6 ratio 0.8 cpu 2.0,degrading_network,byte_cost,False,False,False,False
+S6 ratio 0.8 cpu 2.0,degrading_network,energy_per_mb,True,True,False,True
+S6 ratio 0.8 cpu 2.0,low_battery_pressure,byte_cost,False,True,False,False
+S6 ratio 0.8 cpu 2.0,low_battery_pressure,energy_per_mb,True,True,False,True
+S6 ratio 0.8 cpu 2.0,bursty_urgent_updates,byte_cost,False,False,False,False
+S6 ratio 0.8 cpu 2.0,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S6 ratio 0.8 cpu 2.0,intermittent_mobile,byte_cost,False,False,False,False
+S6 ratio 0.8 cpu 2.0,intermittent_mobile,energy_per_mb,False,False,False,False
+S6 ratio 0.6 cpu 1.0,stable_good,byte_cost,False,False,False,False
+S6 ratio 0.6 cpu 1.0,stable_good,energy_per_mb,True,True,False,False
+S6 ratio 0.6 cpu 1.0,degrading_network,byte_cost,False,False,False,False
+S6 ratio 0.6 cpu 1.0,degrading_network,energy_per_mb,True,True,False,False
+S6 ratio 0.6 cpu 1.0,low_battery_pressure,byte_cost,False,False,False,False
+S6 ratio 0.6 cpu 1.0,low_battery_pressure,energy_per_mb,True,True,False,True
+S6 ratio 0.6 cpu 1.0,bursty_urgent_updates,byte_cost,False,False,False,False
+S6 ratio 0.6 cpu 1.0,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S6 ratio 0.6 cpu 1.0,intermittent_mobile,byte_cost,False,False,False,False
+S6 ratio 0.6 cpu 1.0,intermittent_mobile,energy_per_mb,False,False,False,False
+S6 ratio 0.6 cpu 4.0,stable_good,byte_cost,False,True,False,False
+S6 ratio 0.6 cpu 4.0,stable_good,energy_per_mb,True,True,False,False
+S6 ratio 0.6 cpu 4.0,degrading_network,byte_cost,False,True,False,False
+S6 ratio 0.6 cpu 4.0,degrading_network,energy_per_mb,True,True,False,True
+S6 ratio 0.6 cpu 4.0,low_battery_pressure,byte_cost,False,True,False,False
+S6 ratio 0.6 cpu 4.0,low_battery_pressure,energy_per_mb,True,True,False,True
+S6 ratio 0.6 cpu 4.0,bursty_urgent_updates,byte_cost,False,True,False,False
+S6 ratio 0.6 cpu 4.0,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S6 ratio 0.6 cpu 4.0,intermittent_mobile,byte_cost,False,False,False,False
+S6 ratio 0.6 cpu 4.0,intermittent_mobile,energy_per_mb,False,False,False,False
+S7 loss 10%,stable_good,byte_cost,False,False,False,False
+S7 loss 10%,stable_good,energy_per_mb,True,True,False,False
+S7 loss 10%,degrading_network,byte_cost,False,False,False,False
+S7 loss 10%,degrading_network,energy_per_mb,True,True,False,False
+S7 loss 10%,low_battery_pressure,byte_cost,False,False,False,False
+S7 loss 10%,low_battery_pressure,energy_per_mb,True,True,False,True
+S7 loss 10%,bursty_urgent_updates,byte_cost,False,False,False,False
+S7 loss 10%,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S7 loss 10%,intermittent_mobile,byte_cost,False,False,False,False
+S7 loss 10%,intermittent_mobile,energy_per_mb,False,False,False,False
+S7 loss 30%,stable_good,byte_cost,False,False,False,False
+S7 loss 30%,stable_good,energy_per_mb,True,True,False,False
+S7 loss 30%,degrading_network,byte_cost,False,False,False,False
+S7 loss 30%,degrading_network,energy_per_mb,True,True,False,False
+S7 loss 30%,low_battery_pressure,byte_cost,True,False,False,False
+S7 loss 30%,low_battery_pressure,energy_per_mb,True,True,False,True
+S7 loss 30%,bursty_urgent_updates,byte_cost,False,False,False,False
+S7 loss 30%,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S7 loss 30%,intermittent_mobile,byte_cost,False,False,False,False
+S7 loss 30%,intermittent_mobile,energy_per_mb,False,False,False,False
+S7 delay 5,stable_good,byte_cost,True,True,False,False
+S7 delay 5,stable_good,energy_per_mb,True,True,False,False
+S7 delay 5,degrading_network,byte_cost,True,True,False,False
+S7 delay 5,degrading_network,energy_per_mb,True,True,False,False
+S7 delay 5,low_battery_pressure,byte_cost,True,True,False,False
+S7 delay 5,low_battery_pressure,energy_per_mb,True,True,False,True
+S7 delay 5,bursty_urgent_updates,byte_cost,True,True,False,False
+S7 delay 5,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S7 delay 5,intermittent_mobile,byte_cost,False,False,False,False
+S7 delay 5,intermittent_mobile,energy_per_mb,False,False,False,False
+S7 reply wake cost,stable_good,byte_cost,False,False,False,False
+S7 reply wake cost,stable_good,energy_per_mb,True,True,False,False
+S7 reply wake cost,degrading_network,byte_cost,False,False,False,False
+S7 reply wake cost,degrading_network,energy_per_mb,True,True,False,True
+S7 reply wake cost,low_battery_pressure,byte_cost,True,False,False,False
+S7 reply wake cost,low_battery_pressure,energy_per_mb,True,True,False,True
+S7 reply wake cost,bursty_urgent_updates,byte_cost,False,False,False,False
+S7 reply wake cost,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S7 reply wake cost,intermittent_mobile,byte_cost,False,False,False,False
+S7 reply wake cost,intermittent_mobile,energy_per_mb,False,False,False,False
+S7 data headers,stable_good,byte_cost,False,False,False,False
+S7 data headers,stable_good,energy_per_mb,True,True,False,False
+S7 data headers,degrading_network,byte_cost,False,False,False,False
+S7 data headers,degrading_network,energy_per_mb,True,True,False,False
+S7 data headers,low_battery_pressure,byte_cost,False,False,False,False
+S7 data headers,low_battery_pressure,energy_per_mb,True,True,False,True
+S7 data headers,bursty_urgent_updates,byte_cost,False,False,False,False
+S7 data headers,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S7 data headers,intermittent_mobile,byte_cost,False,False,False,False
+S7 data headers,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 default,stable_good,byte_cost,False,False,False,False
+S8 default,stable_good,energy_per_mb,True,True,False,False
+S8 default,degrading_network,byte_cost,False,False,False,False
+S8 default,degrading_network,energy_per_mb,True,True,False,False
+S8 default,low_battery_pressure,byte_cost,False,False,False,False
+S8 default,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 default,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 default,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 default,intermittent_mobile,byte_cost,False,False,False,False
+S8 default,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 A_wB_up20,stable_good,byte_cost,False,False,False,False
+S8 A_wB_up20,stable_good,energy_per_mb,True,True,False,False
+S8 A_wB_up20,degrading_network,byte_cost,False,False,False,False
+S8 A_wB_up20,degrading_network,energy_per_mb,True,True,False,False
+S8 A_wB_up20,low_battery_pressure,byte_cost,False,False,False,False
+S8 A_wB_up20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 A_wB_up20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 A_wB_up20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 A_wB_up20,intermittent_mobile,byte_cost,False,False,False,False
+S8 A_wB_up20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 A_wB_down20,stable_good,byte_cost,False,False,False,False
+S8 A_wB_down20,stable_good,energy_per_mb,True,True,False,False
+S8 A_wB_down20,degrading_network,byte_cost,False,False,False,False
+S8 A_wB_down20,degrading_network,energy_per_mb,True,True,False,False
+S8 A_wB_down20,low_battery_pressure,byte_cost,False,False,False,False
+S8 A_wB_down20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 A_wB_down20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 A_wB_down20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 A_wB_down20,intermittent_mobile,byte_cost,False,False,False,False
+S8 A_wB_down20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 A_wC_up20,stable_good,byte_cost,False,False,False,False
+S8 A_wC_up20,stable_good,energy_per_mb,True,True,False,False
+S8 A_wC_up20,degrading_network,byte_cost,False,False,False,False
+S8 A_wC_up20,degrading_network,energy_per_mb,True,True,False,False
+S8 A_wC_up20,low_battery_pressure,byte_cost,False,False,False,False
+S8 A_wC_up20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 A_wC_up20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 A_wC_up20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 A_wC_up20,intermittent_mobile,byte_cost,False,False,False,False
+S8 A_wC_up20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 A_wC_down20,stable_good,byte_cost,False,False,False,False
+S8 A_wC_down20,stable_good,energy_per_mb,True,True,False,False
+S8 A_wC_down20,degrading_network,byte_cost,False,False,False,False
+S8 A_wC_down20,degrading_network,energy_per_mb,True,True,False,False
+S8 A_wC_down20,low_battery_pressure,byte_cost,False,False,False,False
+S8 A_wC_down20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 A_wC_down20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 A_wC_down20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 A_wC_down20,intermittent_mobile,byte_cost,False,False,False,False
+S8 A_wC_down20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 A_wE_up20,stable_good,byte_cost,False,False,False,False
+S8 A_wE_up20,stable_good,energy_per_mb,True,True,False,False
+S8 A_wE_up20,degrading_network,byte_cost,False,False,False,False
+S8 A_wE_up20,degrading_network,energy_per_mb,True,True,False,False
+S8 A_wE_up20,low_battery_pressure,byte_cost,False,False,False,False
+S8 A_wE_up20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 A_wE_up20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 A_wE_up20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 A_wE_up20,intermittent_mobile,byte_cost,False,False,False,False
+S8 A_wE_up20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 A_wE_down20,stable_good,byte_cost,False,False,False,False
+S8 A_wE_down20,stable_good,energy_per_mb,True,True,False,False
+S8 A_wE_down20,degrading_network,byte_cost,False,False,False,False
+S8 A_wE_down20,degrading_network,energy_per_mb,True,True,False,False
+S8 A_wE_down20,low_battery_pressure,byte_cost,False,False,False,False
+S8 A_wE_down20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 A_wE_down20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 A_wE_down20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 A_wE_down20,intermittent_mobile,byte_cost,False,False,False,False
+S8 A_wE_down20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 P_wU_up20,stable_good,byte_cost,False,False,False,False
+S8 P_wU_up20,stable_good,energy_per_mb,True,True,False,False
+S8 P_wU_up20,degrading_network,byte_cost,False,False,False,False
+S8 P_wU_up20,degrading_network,energy_per_mb,True,True,False,False
+S8 P_wU_up20,low_battery_pressure,byte_cost,False,False,False,False
+S8 P_wU_up20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 P_wU_up20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 P_wU_up20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 P_wU_up20,intermittent_mobile,byte_cost,False,False,False,False
+S8 P_wU_up20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 P_wU_down20,stable_good,byte_cost,False,False,False,False
+S8 P_wU_down20,stable_good,energy_per_mb,True,True,False,False
+S8 P_wU_down20,degrading_network,byte_cost,False,False,False,False
+S8 P_wU_down20,degrading_network,energy_per_mb,True,True,False,False
+S8 P_wU_down20,low_battery_pressure,byte_cost,False,False,False,False
+S8 P_wU_down20,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 P_wU_down20,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 P_wU_down20,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 P_wU_down20,intermittent_mobile,byte_cost,False,False,False,False
+S8 P_wU_down20,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 theta_A_0.4,stable_good,byte_cost,False,False,False,False
+S8 theta_A_0.4,stable_good,energy_per_mb,True,True,False,False
+S8 theta_A_0.4,degrading_network,byte_cost,False,False,False,False
+S8 theta_A_0.4,degrading_network,energy_per_mb,True,True,False,False
+S8 theta_A_0.4,low_battery_pressure,byte_cost,False,False,False,False
+S8 theta_A_0.4,low_battery_pressure,energy_per_mb,True,True,False,False
+S8 theta_A_0.4,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 theta_A_0.4,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 theta_A_0.4,intermittent_mobile,byte_cost,False,False,False,False
+S8 theta_A_0.4,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 theta_A_0.6,stable_good,byte_cost,False,False,False,False
+S8 theta_A_0.6,stable_good,energy_per_mb,True,True,False,False
+S8 theta_A_0.6,degrading_network,byte_cost,False,False,False,False
+S8 theta_A_0.6,degrading_network,energy_per_mb,True,True,False,True
+S8 theta_A_0.6,low_battery_pressure,byte_cost,False,False,False,False
+S8 theta_A_0.6,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 theta_A_0.6,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 theta_A_0.6,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 theta_A_0.6,intermittent_mobile,byte_cost,False,False,False,False
+S8 theta_A_0.6,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 theta_P_0.4,stable_good,byte_cost,False,False,False,False
+S8 theta_P_0.4,stable_good,energy_per_mb,True,True,False,False
+S8 theta_P_0.4,degrading_network,byte_cost,False,False,False,False
+S8 theta_P_0.4,degrading_network,energy_per_mb,True,True,False,False
+S8 theta_P_0.4,low_battery_pressure,byte_cost,False,False,False,False
+S8 theta_P_0.4,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 theta_P_0.4,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 theta_P_0.4,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 theta_P_0.4,intermittent_mobile,byte_cost,False,False,False,False
+S8 theta_P_0.4,intermittent_mobile,energy_per_mb,False,False,False,False
+S8 theta_P_0.6,stable_good,byte_cost,False,False,False,False
+S8 theta_P_0.6,stable_good,energy_per_mb,True,True,False,False
+S8 theta_P_0.6,degrading_network,byte_cost,False,False,False,False
+S8 theta_P_0.6,degrading_network,energy_per_mb,True,True,False,False
+S8 theta_P_0.6,low_battery_pressure,byte_cost,True,False,False,False
+S8 theta_P_0.6,low_battery_pressure,energy_per_mb,True,True,False,True
+S8 theta_P_0.6,bursty_urgent_updates,byte_cost,False,False,False,False
+S8 theta_P_0.6,bursty_urgent_updates,energy_per_mb,True,True,False,True
+S8 theta_P_0.6,intermittent_mobile,byte_cost,False,False,False,False
+S8 theta_P_0.6,intermittent_mobile,energy_per_mb,False,False,False,False

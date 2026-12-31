@@ -1,16 +1,37 @@
-# Delta-CRDTs for Mobile Sync: A Bandwidth-Aware Replication Protocol
+# When Does Scheduling Help? Delta-CRDT Synchronization on Battery-Constrained Replicas
 
 **Y. Santhosh Ashish** · VIT-AP University, CSE (Data Analytics)
 
-BW-δSync is a rule-based decision layer above Delta-CRDT replication. It decides **when and how** pending deltas should be sent on a mobile device, without changing the CRDT merge semantics. This repository contains a Python simulator, the experiment scripts, figures and results. The research paper is not included at this time.
+An empirical evaluation of **BW-δSync**, a rule-based layer that decides when a mobile replica sends pending Delta-CRDT state and whether to compress it, without changing merge semantics. The repository holds a Python simulator, the evaluation protocol, scripts and results. The paper is not included.
 
-## Research problem
+> **The results changed.** This project first reported bandwidth savings for BW-δSync. A later, stricter evaluation does **not** support that claim, or any benefit from adaptivity. The current results are below; the [original ones](#original-study-superseded) are kept for the record.
 
-Delta-state CRDTs reduce how much state replicas exchange while still converging. They do not decide when a delta should be transmitted as bandwidth, connectivity, battery and update urgency change. This project asks:
+## Findings
 
-> How can Delta-CRDT synchronization be adapted to changing mobile network, data and device conditions, reducing communication and energy overhead while preserving convergence with bounded delay?
+Simulation of 5 replicas, 5 synthetic scenarios and 200 seeds each. Devices switch off at empty battery, senders learn a receiver's state only from acknowledgements and received data, and comparisons and decision rules were [fixed in a protocol](evaluation_v2/PROTOCOL.md) before the evaluation seeds were run.
 
-Minimal deltas, batching, compression and adaptive synchronization are established techniques, and this project does not claim to invent them. It studies one specific combination of them.
+- **Bytes:** no benefit over immediate sync with the same compression rule, in any scenario.
+- **Energy per delivered megabyte:** 15–23% lower than immediate sync in four scenarios, and equivalent in `intermittent_mobile`. This held under all 31 changed settings tested.
+- **Adaptivity:** not shown. In every scenario, at least one fixed timer period delivered as much within 30 ticks (to within 2 points) without BW-δSync being measurably cheaper.
+- **Meaning of "energy":** with limited batteries, BW-δSync and immediate sync used similar total energy; BW-δSync delivered more data with it.
+
+BW-δSync + T_max relative to each alternative, all using the same energy-based compression rule. Energy is the ratio of energy per delivered MB (below 1 favours BW-δSync); delivery is the difference in the share delivered within 30 ticks.
+
+| Scenario | vs immediate: energy | delivery | vs 5-tick timer: energy | delivery |
+|---|---|---|---|---|
+| stable_good | 0.81 | +13.3 points | 1.06 | −8.2 points |
+| degrading_network | 0.81 | +12.1 points | 1.06 | −6.8 points |
+| low_battery_pressure | 0.85 | +2.5 points | 1.12 | −1.9 points (inconclusive) |
+| bursty_urgent_updates | 0.77 | +16.9 points | 1.07 | −10.0 points |
+| intermittent_mobile | 0.99 | +0.1 points | 1.31 | +4.1 points |
+
+Intervals, byte costs and sensitivity results are in [`evaluation_v2/results/`](evaluation_v2/results/). Some cost intervals in `low_battery_pressure` and `intermittent_mobile` are wider than planned. These are simulated results with assumed energy constants, not measurements.
+
+## Research question
+
+Delta-state CRDTs reduce how much state replicas exchange. They do not decide when to send it. Does adapting that decision to bandwidth, connectivity, battery, pending size and urgency do better than sending immediately or on a fixed timer?
+
+Minimal deltas, batching, compression and adaptive synchronization are established techniques, and this project does not claim to invent them.
 
 ## Approach
 
@@ -30,20 +51,78 @@ Pressure      P = 0.6·U + 0.4·Q_norm         (urgency, effective delta size)
 
 Overrides handle a large backlog (`Q_norm > 0.7`), very urgent updates (`U ≥ 0.9`) and critically low battery (`E < 0.05`, not charging).
 
-**BW-δSync + T_max** adds a staleness valve: an `AGGREGATE` or `DEFER` decision becomes a transmission if that sender-to-receiver direction has not transmitted for more than 30 ticks, or has never transmitted. The timer tracks the last transmission, not the age of individual updates, and it acts only when the replicas are in contact. The base controller is kept separately so the effect of this safeguard is visible.
+**BW-δSync + T_max** adds a staleness valve: an `AGGREGATE` or `DEFER` decision becomes a transmission if that sender-to-receiver direction has not transmitted for more than 30 ticks, or has never transmitted. The timer tracks the last transmission, not the age of individual updates, and it acts only when the replicas are in contact. The base controller is kept separately so the effect of this safeguard is visible. This describes the controller; the findings above show that its adaptivity did not pay off against fixed timers.
 
 The full decision workflow is in [Figure 2](BW_DeltaSync/figures/fig2_bwdeltasync_decision_flow.png).
 
-## Methodology
+## Project structure
 
-- **Data type:** a grow-only set (GSet) Delta-CRDT, where the minimal delta is a set difference.
-- **Workload:** synthetic traces generated by the simulator. There is no external dataset.
-- **Setup:** 5 replicas, 250 ticks (no new updates in the last 50), fixed seeds 1 to 5. Every strategy replays the same trace.
-- **Scenarios:** `stable_good`, `degrading_network` (conditions worsen toward mid-run, then recover), `low_battery_pressure`, `bursty_urgent_updates`, `intermittent_mobile`.
-- **Baselines:** full-state, basic delta, basic delta with compression (deltas over 64 KB), fixed-period delta.
-- **Metrics:** bytes transmitted, transmissions, average sync delay, estimated energy, convergence.
+```
+.
+├── requirements.txt            # original study
+├── evaluation_v2/              # current evaluation: protocol, code, results
+└── BW_DeltaSync/               # original study
+    ├── crdt.py                     # GSet Delta-CRDT and compression model
+    ├── controller.py               # BW-δSync, T_max extension, baselines
+    ├── simulator.py                # Traces, replicas, energy model, metrics
+    ├── experiments.py              # Five scenarios, CSVs and plots
+    ├── sensitivity.py              # Weight and threshold sweep
+    ├── receiver_knowledge_experiment.py
+    ├── make_*.py                   # Figures 1 to 3
+    ├── figures/
+    └── results/
+```
 
-## Results
+## How to run
+
+Requires Python 3.11 or newer. Tested on Windows with Python 3.11.9.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
+
+# current evaluation
+pip install -r evaluation_v2/requirements.txt
+cd evaluation_v2
+python freeze.py          # protocol and model code unchanged?
+python test_analysis.py
+python run_main.py        # writes to output/, leaves results/ untouched
+```
+
+See [`evaluation_v2/README.md`](evaluation_v2/README.md) for the other scripts. To reproduce the original study:
+
+```bash
+pip install -r requirements.txt
+cd BW_DeltaSync
+python experiments.py     # overwrites files in results/
+python sensitivity.py
+python receiver_knowledge_experiment.py
+```
+
+## Limitations
+
+- **Simulation only.** No physical devices or measured network traces; data messages are never lost.
+- **Energy, battery drain and compression are assumed models**, not calibrated to hardware.
+- **Small scale:** one data type (GSet), five replicas, 250 ticks.
+- **One hand-tuned controller.** The results do not show that no adaptive policy can beat a timer.
+- **The best timer period was found after the fact** and differs between scenarios.
+- **The same author built the controller and the evaluation**, and earlier results informed the hypotheses.
+
+## References
+
+- P. S. Almeida, A. Shoker and C. Baquero, *Delta State Replicated Data Types*, 2018.
+- V. Enes et al., *Efficient Synchronization of State-Based CRDTs*, 2019.
+
+## Original study (superseded)
+
+**Do not rely on the conclusions in this section.** The numbers reproduce with the code in `BW_DeltaSync/`, but the design behind them has these problems:
+
+- A device with an empty battery keeps transmitting.
+- Each scenario has a single random seed.
+- Senders read the receiver's exact state from the simulator.
+- The byte savings come from compressing more often than the baseline, not from the choice of when to send.
+
+Setup: 5 replicas, 250 ticks, seeds 1 to 5. In `degrading_network` conditions worsen toward mid-run and then recover. T_max is measured since the last transmission in a direction (never having transmitted counts as expired), not per update.
 
 BW-δSync + T_max compared with the compressed delta baseline (simulated values):
 
@@ -65,7 +144,9 @@ BW-δSync + T_max compared with the compressed delta baseline (simulated values)
 
 All strategies and metrics are in [`summary_metrics.csv`](BW_DeltaSync/results/summary_metrics.csv); the parameter sweep is in [`sensitivity_analysis.csv`](BW_DeltaSync/results/sensitivity_analysis.csv).
 
-## Additional experiment: limited receiver knowledge
+### Additional experiment: limited receiver knowledge
+
+> **Correction: this experiment overstates the cost of limited knowledge.** The script makes a sender forget which updates it received *from* a peer, so it sends them straight back. This echo is about half of the data transmitted. A real sender would know the peer already has those updates, with no extra messages. The **"3.6 to 4.8 times more bytes"** figure should not be read as the cost of not knowing the receiver's state.
 
 The results above are the **original experiments**, in which the sender reads the receiver's exact state from the simulator. This follow-up, run separately afterwards, tests how much the results depend on that assumption. Its numbers are not part of the original CSVs, figures or sensitivity analysis.
 
@@ -97,62 +178,3 @@ python receiver_knowledge_experiment.py
 ```
 
 [`receiver_knowledge_experiment.py`](BW_DeltaSync/receiver_knowledge_experiment.py) imports the original code and changes its behaviour in memory only: the controller is told the receiver knows none of the pending delta, and `SEND` and `COMPRESS` transmit all of it. It also reruns the original mode and stops with an error if that no longer matches `summary_metrics.csv`. All values, including transmissions, energy and delay, are written to [`receiver_knowledge_experiment.csv`](BW_DeltaSync/results/receiver_knowledge_experiment.csv).
-
-## Project structure
-
-```
-.
-├── requirements.txt
-└── BW_DeltaSync/
-    ├── crdt.py                     # GSet Delta-CRDT and compression model
-    ├── controller.py               # BW-δSync, T_max extension, baselines
-    ├── simulator.py                # Traces, replicas, energy model, metrics
-    ├── experiments.py              # Five scenarios, CSVs and plots
-    ├── sensitivity.py              # Weight and threshold sweep
-    ├── receiver_knowledge_experiment.py # Additional experiment
-    ├── make_architecture_figure.py # Figure 1
-    ├── make_decision_flowchart.py  # Figure 2
-    ├── make_bytes_barchart.py      # Figure 3
-    ├── run_log.txt                 # Output of experiments.py
-    ├── sensitivity_log.txt         # Output of sensitivity.py
-    ├── figures/                    # Figures 1 to 3 (PNG, PDF, SVG)
-    └── results/                    # CSVs and plots
-```
-
-## How to run
-
-Requires Python 3.11 or newer. Tested on Windows with Python 3.11.9 and the versions pinned in `requirements.txt`.
-
-```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate      macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-
-cd BW_DeltaSync
-python experiments.py     # main comparison, writes to results/
-python sensitivity.py     # parameter sweep, writes to results/
-python receiver_knowledge_experiment.py  # additional experiment
-python make_architecture_figure.py
-python make_decision_flowchart.py
-python make_bytes_barchart.py
-```
-
-The scripts overwrite the files in `results/` and `figures/`. Seeds are fixed, so the CSV values reproduce. `make_bytes_barchart.py` holds its values as constants copied from `summary_metrics.csv`.
-
-## Limitations
-
-- **Simulation only.** No physical devices or measured network traces.
-- **Energy is an illustrative model**, not calibrated to real hardware.
-- **Compression is modeled**, as a fixed 0.6 size ratio plus a fixed CPU cost. No codec is run.
-- **Receiver knowledge is read from simulator ground truth.** A real system would track causal metadata, and that overhead is not counted in the byte totals. Absolute byte counts depend strongly on this assumption; see the [additional experiment](#additional-experiment-limited-receiver-knowledge).
-- **Network failures** such as packet loss and handovers are not modeled.
-- **Only a GSet** is implemented, at a small scale (5 replicas).
-- **T_max is not a hard delivery bound.** It depends on contact opportunities and is measured per direction, not per update.
-- **Weights and thresholds are hand-chosen**, not optimized. The availability threshold had the largest effect in the sensitivity sweep.
-- **Not universally better:** see the `intermittent_mobile` result above.
-- User-controlled bandwidth policies and digest-based reconciliation are not implemented.
-
-## References
-
-- P. S. Almeida, A. Shoker and C. Baquero, *Delta State Replicated Data Types*, 2018.
-- V. Enes et al., *Efficient Synchronization of State-Based CRDTs*, 2019.
